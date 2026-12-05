@@ -1,6 +1,6 @@
 /* Cache do app: abre sem internet. A versão muda a cada publicação. */
-const VERSAO = "plano-081698a369";
-const ARQUIVOS = ["./", "index.html", "fitness-evolutivo.html", "fundamentos-que-nao-mudam.html", "perguntas.js", "manifest.webmanifest", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
+const VERSAO = "plano-77b6589646";
+const ARQUIVOS = ["./", "index.html", "fitness-evolutivo.html", "fundamentos-que-nao-mudam.html", "manifest.webmanifest", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSAO).then((c) => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
 });
