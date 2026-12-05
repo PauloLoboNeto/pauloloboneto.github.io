@@ -14,6 +14,7 @@ O lab só trata como jogável um case que está em `JOGAVEIS` e existe em `CASES
 export default {
   id: "encurtador",
   versao: 1,
+  requisitos: [{ id: "p99", t: "p99 < 50 ms no mundo" }, /* … */],
   camadas: [{ id: "borda", t: "Borda" }, /* … */],
   pecas: [{ id: "servico", camada: "servico", t: "Serviço de encurtamento", sub: "Lambda em Go", desafio: "encurtador-criar-link" }],
   lacunas: [{
@@ -21,14 +22,14 @@ export default {
     opcoes: [
       { id: "aleatorio", t: "Aleatório + escrita condicional", d: "…", ref: true,
         eixos: { lat: 1, cons: 1, disp: 2, custo: 1, oper: 2, dep: 0 },
-        v: { base: ["atende", "…"], "c-curto": ["nao", "…"] } },
+        v: { base: ["atende", "…"], "c-curto": ["nao", "…", "adivinhar"] } },
       /* 2 a 3 alternativas */
     ]
   }],
   cartas: [{ id: "c-curto", t: "…", de: 0, afeta: ["codigo"] }],
   campanha: ["c-curto", /* … */],
   falhas: [{ id: "regiao", de: 1, regras: [{ se: { borda: ["cdn-kvs", "cdn"] }, r: "perda", m: "…" }], padrao: { r: "cai", m: "…" } }],
-  estimativas: [{ id: "pico", p: "…", ref: 40000, un: "redirecionamentos/s", conta: ["…"], de: 1 }],
+  estimativas: [{ id: "pico", p: "…", premissas: ["…"], ref: 40000, un: "por segundo", conta: ["…"], de: 1 }],
   selos: [{ id: "sobreviveu", t: "…", d: "…", quando: "sobreviveu" }],
   desafios: [{ id: "encurtador-criar-link", peca: "servico", titulo: "…", enunciado: "…", inicial: "…", funcao: "criarLink", cenarios: "./encurtador-desafio.js" }]
 };
@@ -43,6 +44,6 @@ export default {
 5. Todo veredito é `[nivel, motivo]` com `nivel` válido e motivo não vazio.
 6. Cada carta muda o veredito de pelo menos uma opção em cada lacuna de `afeta`, e nenhuma opção fora de `afeta` tem chave para ela.
 7. Em cada contexto (base e cada carta), cada lacuna tem pelo menos uma opção que não é `nao`.
-8. `campanha` lista só cartas existentes, sem repetição.
+8. `campanha` lista só cartas existentes, sem repetição, e cada carta da campanha reprova o desenho de referência (obriga a redesenhar).
 9. Toda regra de falha cita lacunas e opções existentes; pelo menos duas falhas dão resultados diferentes entre o desenho de referência e algum outro desenho válido.
 10. `camada` de lacunas e peças existe em `camadas`.

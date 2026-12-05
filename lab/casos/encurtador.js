@@ -321,9 +321,9 @@ export default {
       funcao: "criarLink",
       cenarios: "../casos/encurtador-desafio.js",
       enunciado: [
-        "Escreva criarLink(url, deps): sorteie um código de 7 caracteres do alfabeto base62, grave com deps.tabela.putSeNaoExiste(codigo, url) e devolva o código.",
-        "putSeNaoExiste funciona como o PutItem com attribute_not_exists: grava só se o código ainda não existe e devolve false quando existe. Na colisão, sorteie outro código.",
-        "Use deps.aleatorio() no lugar de Math.random: ele devolve um número em [0, 1) e é controlado pelos testes. Depois de 5 tentativas com colisão, desista lançando um erro."
+        "Escreva `criarLink(url, deps)`: sorteie um código de 7 caracteres do alfabeto base62, grave com `deps.tabela.putSeNaoExiste(codigo, url)` e devolva o código.",
+        "`putSeNaoExiste` funciona como o PutItem com `attribute_not_exists`: grava só se o código ainda não existe e devolve `false` quando existe. Na colisão, sorteie outro código.",
+        "Use `deps.aleatorio()` no lugar de `Math.random`: ele devolve um número em [0, 1) e é controlado pelos testes. Depois de 5 tentativas com colisão, desista lançando um erro."
       ],
       inicial: `// deps.tabela.putSeNaoExiste(codigo, url) grava só se o código não existe; devolve false na colisão.
 // deps.aleatorio() devolve um número em [0, 1), como Math.random, mas controlado pelos testes.

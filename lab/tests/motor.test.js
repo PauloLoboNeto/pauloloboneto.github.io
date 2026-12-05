@@ -124,3 +124,9 @@ test("XP calculado do estado, sem contar em dobro", () => {
   assert.equal(xp, M.XP.estimativa + M.XP.atende + M.XP.ressalva + 2 * M.XP.carta + M.XP.estrela + M.XP.selo);
   assert.equal(M.xpDoCase(caso, pc, 1), xp);
 });
+
+test("lerNumero entende o jeito brasileiro de escrever números", () => {
+  const casos = { "40000": 40000, "40.000": 40000, "40 mil": 40000, "40k": 40000, "3,5": 3.5, "1,2 mi": 1200000, "2 bi": 2e9, " 7 ": 7 };
+  Object.entries(casos).forEach(([txt, n]) => assert.equal(M.lerNumero(txt), n, txt));
+  ["", "abc", "uns quarenta", "4..0"].forEach((txt) => assert.ok(Number.isNaN(M.lerNumero(txt)), txt));
+});

@@ -27,7 +27,7 @@ function mesclaLab() {
   Object.keys(lab.cases).forEach(function (id) {
     var em = lab.cases[id] && lab.cases[id].concluidoEm;
     if (!em || !/^\d{4}-\d{2}-\d{2}$/.test(em)) return;
-    var cs = S.estudo.cases = S.estudo.cases || {};
+    var cs = S.estudo.cases = clone(S.estudo.cases) || {};
     cs.sozinho = cs.sozinho || {};
     if (!cs.sozinho[id]) { cs.sozinho[id] = em; mudou = true; }
   });
@@ -35,7 +35,7 @@ function mesclaLab() {
 }
 ```
 
-- Chamada logo depois de `loadLocal()` em `goLocal()`; se `mudou`, `saveLocal()`.
+- Chamada em `goLocal()` depois de `loadLocal()` e da mescla do que já estava na tela, logo antes do `saveLocal()` que já existia.
 - `window.addEventListener("storage", e => { if (e.key === "lab-v1" && S.mode === "local" && mesclaLab()) { saveLocal(); requestRender(); } })`.
 - No modo nuvem (artifact no Claude), nada muda.
 - Ids que não existem em `CASES.cases` são ignorados pela tela do /plano, como já acontece hoje.

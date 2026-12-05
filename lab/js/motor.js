@@ -193,3 +193,22 @@ export function xpDoCase(caso, pc, selosDoCase) {
   xp += (selosDoCase || 0) * XP.selo;
   return xp;
 }
+
+// Aceita "40000", "40.000", "40 mil", "3,5", "40k", "1,2 mi".
+export function lerNumero(txt) {
+  let s = String(txt || "").trim().toLowerCase().replace(/\s+/g, " ");
+  if (!s) return NaN;
+  let mult = 1;
+  const suf = /\s*(mil|k|mi|milh(ão|ões|oes|ao)|m|bi|bilh(ão|ões|oes|ao)|b)$/.exec(s);
+  if (suf) {
+    const u = suf[1];
+    mult = u === "mil" || u === "k" ? 1e3 : u.startsWith("bi") || u === "b" ? 1e9 : 1e6;
+    s = s.slice(0, suf.index).trim();
+  }
+  s = s.replace(/\s/g, "");
+  if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
+  else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");
+  if (!/^-?\d+(\.\d+)?$/.test(s)) return NaN;
+  return Number(s) * mult;
+}
+

@@ -22,6 +22,7 @@ O mesmo objeto que hoje está no `plano/index.html`; a forma não muda. Campos u
 ```text
 CasoJogo
 ├── id            = Case.id ("encurtador")
+├── requisitos[]  { id, t }                        rótulos curtos dos requisitos, usados nos vereditos
 ├── versao        inteiro; sobe quando a ordem ou a quantidade de opções muda (link compartilhado)
 ├── camadas[]     { id, t }                        ordem visual do quadro, de cima para baixo
 ├── pecas[]       { id, camada, t, sub, desafio? } peças fixas (não são decisões), ex.: "API Gateway"
@@ -56,7 +57,7 @@ CasoJogo
 | `eixos` | `{ lat, cons, disp, custo, oper, dep }` | inteiros de -2 a +2 (FR-007); positivo é melhor para quem usa |
 | `v` | `{ [contexto]: Veredito }` | `base` obrigatório; uma chave por carta que muda esta opção |
 
-**Veredito** = `[nivel, motivo]` com `nivel` em `atende`, `ressalva` ou `nao`. Sem a chave da carta ativa, vale o `base`.
+**Veredito** = `[nivel, motivo, requisito?]` com `nivel` em `atende`, `ressalva` ou `nao`; `requisito` é o id de um item de `requisitos` (o que a escolha fere) e aparece na avaliação. Sem a chave da carta ativa, vale o `base`.
 
 ### Carta
 
@@ -90,6 +91,7 @@ Regra de solução: em todo contexto (base e cada carta), cada lacuna tem pelo m
 | `un` | string | unidade exibida |
 | `conta` | string[] | a conta passo a passo |
 | `de` | inteiro | linha de `Case.numeros` que embasa a conta |
+| `premissas` | string[] | o que a pessoa precisa saber para estimar, mostrado antes da resposta |
 
 Boa quando `ref / 2 <= resposta <= ref * 2` (FR-004).
 
@@ -113,8 +115,7 @@ Boa quando `ref / 2 <= resposta <= ref * 2` (FR-004).
 ```text
 Progresso
 ├── v          1
-├── xp         inteiro
-├── selos      { [seloId]: "AAAA-MM-DD" }
+├── selos      { ["<caseId>:<seloId>"]: "AAAA-MM-DD" }
 └── cases      { [caseId]: ProgressoCase }
 
 ProgressoCase
@@ -126,6 +127,8 @@ ProgressoCase
 ├── falhasVistas  booleano
 ├── estrelas      { desenho?: data, mudancas?: data, codigo?: data }
 ├── trocas        inteiro: trocas depois de confirmar (selo desenho-de-primeira)
+├── primeira      { [lacunaId]: nível } veredito da primeira confirmação no base (XP)
+├── execucoes     inteiro: execuções do desafio (selo codigo-de-primeira)
 ├── codigo        { [desafioId]: string }
 └── concluidoEm   "AAAA-MM-DD" quando desenho e mudancas existem (lido pelo /plano)
 ```
@@ -136,10 +139,10 @@ ProgressoCase
 novo → briefing → estimativas → desenho ─(todas as lacunas sem "nao")→ estrela 1
 estrela 1 → campanha (carta k: variação começa como cópia do base; avança quando não há "nao")
 campanha completa → falhas ─(nenhuma "cai")→ estrela 2 + concluidoEm
-qualquer momento depois da estrela 1 → desafio ─(todos os cenários passam)→ estrela 3
+qualquer momento → desafio ─(todos os cenários passam)→ estrela 3
 ```
 
-Uma estrela conquistada não se perde quando a pessoa troca escolhas depois (caso de borda da spec). `concluidoEm` é gravado uma vez e não muda.
+O XP não é guardado: sai do estado (estimativas boas, primeira confirmação de cada lacuna, cartas resolvidas, estrelas e selos), então nunca conta em dobro. Uma estrela conquistada não se perde quando a pessoa troca escolhas depois (caso de borda da spec). `concluidoEm` é gravado uma vez e não muda.
 
 ## Desenho compartilhado (link)
 
