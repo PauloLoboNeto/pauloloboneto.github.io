@@ -1,0 +1,13 @@
+{
+  "name": "lab-system-design",
+  "private": true,
+  "type": "module",
+  "description": "Testes do Lab de System Design. O site não tem build: este arquivo existe só para rodar os testes no Node.",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "e2e": "node tests/e2e.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.49.1"
+  }
+}
