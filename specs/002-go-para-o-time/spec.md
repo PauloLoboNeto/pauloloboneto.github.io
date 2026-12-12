@@ -119,7 +119,7 @@ A trilha tem um bloco "O laboratório: o ambiente de todos os módulos" com os c
 ### Measurable Outcomes
 
 - **SC-001**: Cada próximo item que o app oferece cabe no tempo escolhido: cartões em 10 minutos, uma leitura em cerca de 30 e um passo de ensaio em até 15 (até 30 no ensaio geral).
-- **SC-002**: A trilha inteira cabe nos seis dias até a apresentação, com cerca de 2 horas por dia: no máximo 12 horas no total, somando leituras e passos.
+- **SC-002**: Os módulos de estudo (G-01 a G-10) cabem de domingo a quarta: no máximo 11 horas, somando leituras e passos. O ensaio geral (G-11) cabe na quinta, em até 2 horas.
 - **SC-003**: 100% dos números do benchmark citados na trilha batem com o repositório.
 - **SC-004**: Os cartões de um módulo concluído aparecem no dia seguinte, e os das outras trilhas continuam a nascer em uma semana.
 - **SC-005**: Nenhuma regressão nas outras abas: as trilhas existentes, os cartões e o backup se comportam como antes da mudança.
@@ -127,7 +127,7 @@ A trilha tem um bloco "O laboratório: o ambiente de todos os módulos" com os c
 
 ## Assumptions
 
-- A apresentação é na sexta-feira, 18/12/2026. A trilha sugere um ritmo de dois módulos por dia, com o ensaio geral na quinta, mas não marca datas: o módulo atual espera onde parou. Depois da apresentação, a trilha continua útil como revisão.
+- A apresentação é na sexta-feira, 18/12/2026. O Paulo quer terminar o estudo na quarta-feira (16/12): a trilha sugere G-01 a G-03 no domingo, G-04 e G-05 na segunda, G-06 e G-07 na terça e G-08 a G-10 na quarta, com o ensaio geral na quinta, mas não marca datas: o módulo atual espera onde parou. Depois da apresentação, a trilha continua útil como revisão.
 - O projeto da demo (`go-bff-demo`) está no computador dele, a partir do zip entregue; a trilha não depende de ele estar no GitHub.
 - Os livros de Go da O'Reilly usados são os que a trilha de Concorrência já cita, em inglês: Learning Go, 2ª edição (Bodner), Concurrency in Go (Cox-Buday) e Efficient Go (Płotka).
 - O deck de slides e o README do projeto da demo são a referência para os números de slide e os comandos.

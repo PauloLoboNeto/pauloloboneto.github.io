@@ -20,7 +20,7 @@
 ## 4. Tempos
 
 - **Decision**: `tempos` da trilha: 10 min (cartões), cerca de 30 min (ler e estudar), 10 a 15 min (ensaiar o bloco). Leituras apontam seções específicas para caber em 30 minutos; passos de até 15 minutos, e de até 30 no ensaio geral.
-- **Rationale**: seis dias até a apresentação, com cerca de 2 horas por dia (SC-002: no máximo 12 horas). Dois módulos por dia fecham a trilha na quinta.
+- **Rationale**: o estudo vai de domingo a quarta (SC-002: no máximo 11 horas para G-01 a G-10) e o ensaio geral fica na quinta. O validador estima os minutos de cada leitura e conta 10 minutos por passo (30 no ensaio geral).
 
 ## 5. Leituras
 

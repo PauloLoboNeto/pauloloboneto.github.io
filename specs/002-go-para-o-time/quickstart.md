@@ -12,14 +12,16 @@ python3 specs/002-go-para-o-time/tools/trilha_go.py --injetar plano/index.html
 python3 specs/002-go-para-o-time/tools/valida_trilha.py plano/index.html
 ```
 
-Esperado: "11 módulos", nenhuma falha de estrutura, tempo total estimado de até 12 horas e todos os números do benchmark conferidos.
+Esperado: "11 módulos", nenhuma falha de estrutura, até 11 horas estimadas para G-01 a G-10 e até 2 para o G-11, e todos os números do benchmark conferidos.
 
 ## 2. Servir o site e rodar o teste de ponta a ponta
 
 ```bash
-python3 -m http.server 8765 &
-node specs/002-go-para-o-time/tools/e2e_trilha.js http://localhost:8765/plano/
+# o script sobe o próprio servidor na raiz do repositório; o argumento opcional é a pasta das capturas
+node specs/002-go-para-o-time/tools/e2e_trilha.js /tmp/capturas
 ```
+
+Variáveis opcionais: `PLAYWRIGHT` (caminho do pacote) e `CHROME` (executável do Chromium).
 
 O teste confere:
 

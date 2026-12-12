@@ -9,7 +9,7 @@
 | `pref` | texto | `"go"`; prefixo das chaves dos cartões, único entre as trilhas (`k`, `cc`, `sg`, `en`) |
 | `quando`, `titulo`, `sub` | texto | cabeçalho da aba |
 | `intro` | lista de parágrafos | inclui o ritmo sugerido até sexta, sem datas obrigatórias |
-| `rot` | objeto | rótulos próprios: `prod` = "Na apresentação", `tpasso`, `p40`, `livros`, `orig` |
+| `rot` | objeto | rótulos próprios: `prod` = "Na apresentação", `tpasso`, `p40`, e os novos `amb` e `ambs` (título e subtítulo do ambiente da demo) e `ex` ("Exemplos") |
 | `tempos` | lista de 3 `[chave, rótulo, nome]` | chaves fixas `"10"`, `"40"`, `"120"` |
 | `tempoTxt` | texto | explica o menu de tempo |
 | `nasce` | número | `1`; dias até o primeiro cartão de um módulo concluído |
@@ -30,7 +30,7 @@
 | `resolver` | opcional; parágrafos de "Como resolver" |
 | `leituras` | 1 a 3; cada uma `[chave, tipo, título, url, foco, rótulo, livro, original]` |
 | `perguntas` | 3 a 5 (o G-11 pode não ter) |
-| `pratica` | `{tipo: "apres", t, contexto, passos[], meca, pronto[]}`; até 4 passos |
+| `pratica` | `{tipo: "ensaio", t, contexto, passos[], meca, pronto[]}`; até 4 passos. O tipo novo `ensaio` (título "O ensaio · ", "Ao final, você tem:") entra em TR_TIPOS, porque o `apres` da Segurança fala do que "o time leva" e aqui quem ensaia é você |
 
 ### Leitura
 

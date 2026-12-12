@@ -26,7 +26,7 @@ Uma quinta trilha de aprofundamento no app /plano, "Go para o time", com 11 mód
 
 **Constraints**: sem build e sem dependência nova; o JSON de `ESTUDO` continua numa linha só; a versão do service worker muda a cada publicação; nenhum comportamento das outras trilhas muda
 
-**Scale/Scope**: 11 módulos, cerca de 15 leituras, 40 perguntas, 35 passos de ensaio; até 12 horas de estudo no total
+**Scale/Scope**: 11 módulos, cerca de 15 leituras, 40 perguntas, 35 passos de ensaio; até 11 horas de estudo de domingo a quarta e até 2 horas de ensaio geral na quinta
 
 ## Constitution Check
 
