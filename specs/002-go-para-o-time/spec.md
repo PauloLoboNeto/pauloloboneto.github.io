@@ -10,11 +10,11 @@
 
 ## User Scenarios & Testing *(mandatory)*
 
-Quem usa é o Paulo, sozinho, no celular ou no computador, ao longo de uma semana de trabalho. Ele vai apresentar Go para times de júnior, pleno e sênior em 60 minutos (50 de conteúdo e 10 de perguntas), com três demos ao vivo de um BFF em Fiber e os números do benchmark que ele fez. Ele estuda nos intervalos que tiver: às vezes 10 minutos, às vezes 40, às vezes uma hora; e não quer o estudo preso a datas.
+Quem usa é o Paulo, sozinho, no celular ou no computador, nos seis dias entre hoje (sábado, 12/12) e a apresentação (sexta, 18/12). Ele vai apresentar Go para times de júnior, pleno e sênior em 60 minutos (50 de conteúdo e 10 de perguntas), com três demos ao vivo de um BFF em Fiber e os números do benchmark que ele fez. Ele estuda nos intervalos que tiver: às vezes 10 minutos, às vezes 40, às vezes uma hora; e não quer o estudo preso a datas.
 
 ### User Story 1 - Estudar cada bloco da apresentação no tempo que tiver (Priority: P1)
 
-O Paulo abre a aba Go do /plano e vê o módulo atual: o bloco da apresentação que ele está preparando, com a pergunta que o bloco responde, o que a plateia precisa levar, os conceitos e uma explicação de como a coisa funciona por baixo, usando o mesmo BFF da demo e os números do benchmark. Escolhe quanto tempo tem e o app mostra só o que cabe: em 10 minutos, os cartões; em 40, a próxima leitura (um capítulo da biblioteca da O'Reilly ou uma fonte primária, com o trecho em que focar); em 20 a 30 minutos, o próximo passo do ensaio. Marca o que fez e, no dia seguinte, o app continua de onde parou.
+O Paulo abre a aba Go do /plano e vê o módulo atual: o bloco da apresentação que ele está preparando, com a pergunta que o bloco responde, o que a plateia precisa levar, os conceitos e uma explicação de como a coisa funciona por baixo, usando o mesmo BFF da demo e os números do benchmark. Escolhe quanto tempo tem e o app mostra só o que cabe: em 10 minutos, os cartões; em cerca de 30, a próxima leitura (as seções certas de um capítulo da biblioteca da O'Reilly ou uma fonte primária, com o trecho em que focar); em 10 a 15 minutos, o próximo passo do ensaio. Marca o que fez e, no dia seguinte, o app continua de onde parou.
 
 **Why this priority**: É o que transforma a apresentação montada em domínio do assunto. Sem isso, o Paulo apresenta slides que outra pessoa escreveu; com isso, ele entende cada afirmação e cada número.
 
@@ -23,8 +23,8 @@ O Paulo abre a aba Go do /plano e vê o módulo atual: o bloco da apresentação
 **Acceptance Scenarios**:
 
 1. **Given** o Paulo nunca abriu a trilha, **When** abre a aba Go, **Then** vê o título da trilha, a introdução, o progresso zerado, o módulo atual G-01 aberto e a lista de todos os módulos na ordem da apresentação.
-2. **Given** o módulo atual tem leituras pendentes, **When** ele escolhe 40 minutos, **Then** vê só a próxima leitura, com o link e o foco, e um botão para marcá-la como feita.
-3. **Given** as leituras do módulo estão feitas, **When** ele escolhe 20 a 30 minutos, **Then** vê só o próximo passo do ensaio daquele bloco, com o que mostrar e o que falar.
+2. **Given** o módulo atual tem leituras pendentes, **When** ele escolhe 30 minutos, **Then** vê só a próxima leitura, com o link e o foco, e um botão para marcá-la como feita.
+3. **Given** as leituras do módulo estão feitas, **When** ele escolhe 10 a 15 minutos, **Then** vê só o próximo passo do ensaio daquele bloco, com o que mostrar e o que falar.
 4. **Given** ele terminou todos os passos, **When** marca o módulo como concluído, **Then** o próximo módulo vira o atual, sem data marcada.
 5. **Given** ele quer pular para outro bloco, **When** toca em "Estudar este módulo agora" num módulo que não é o atual, **Then** esse módulo vira o foco até ser concluído.
 
@@ -32,11 +32,11 @@ O Paulo abre a aba Go do /plano e vê o módulo atual: o bloco da apresentação
 
 ### User Story 2 - Ensaiar a apresentação bloco a bloco e de ponta a ponta (Priority: P1)
 
-Cada módulo fecha com um roteiro de ensaio do bloco: quais slides, qual demo, quais comandos rodar, o que falar e quanto tempo o bloco tem na agenda. Os passos pedem que ele explique em voz alta sem olhar os slides, rode a demo no próprio computador e responda às perguntas difíceis que a plateia pode fazer. O último módulo é o ensaio geral: a apresentação inteira cronometrada, com as três demos e o plano B.
+Cada módulo fecha com um roteiro de ensaio do bloco: quais slides, qual demo, quais comandos rodar, o que falar e quanto tempo o bloco tem na agenda. Os passos pedem que ele explique em voz alta sem olhar os slides, rode a demo no próprio computador e responda às perguntas difíceis que a plateia pode fazer. O último módulo é o ensaio geral, para a quinta-feira: a apresentação inteira cronometrada, com as três demos e o plano B.
 
 **Why this priority**: A apresentação é a entrega. Saber o conteúdo não basta se o bloco estourar o tempo ou a demo falhar na frente do time.
 
-**Independent Test**: Abrir qualquer módulo e verificar que a prática tem passos curtos (até 30 minutos cada), que cita os números dos slides e os comandos da demo, e que o módulo final pede o ensaio completo com tempo por bloco.
+**Independent Test**: Abrir qualquer módulo e verificar que a prática tem passos curtos (até 15 minutos cada; no ensaio geral, até 30), que cita os números dos slides e os comandos da demo, e que o módulo final pede o ensaio completo com tempo por bloco.
 
 **Acceptance Scenarios**:
 
@@ -96,7 +96,7 @@ A trilha tem um bloco "O laboratório: o ambiente de todos os módulos" com os c
 - **FR-004**: Cada módulo MUST ter pelo menos uma leitura de livro da biblioteca da O'Reilly ou uma fonte primária (documentação oficial, texto de engenharia ou o repositório do benchmark), com o trecho em que focar; no total, a trilha MUST usar os livros de Go que ele já tem acesso.
 - **FR-005**: Cada módulo, exceto o ensaio geral, MUST ter de 3 a 5 perguntas para responder sem consultar.
 - **FR-006**: As perguntas de um módulo concluído da trilha Go MUST virar cartões a partir do dia seguinte, escalonados um por dia; as outras trilhas MUST continuar com o prazo de uma semana.
-- **FR-007**: Cada módulo MUST fechar com uma prática do tipo "para apresentar", com passos de até 30 minutos que citam os slides, a demo e os comandos daquele bloco, e com o critério de "está pronto quando".
+- **FR-007**: Cada módulo MUST fechar com uma prática do tipo "para apresentar", com passos de até 15 minutos (no ensaio geral, até 30) que citam os slides, a demo e os comandos daquele bloco, e com o critério de "está pronto quando".
 - **FR-008**: Os módulos com conteúdo de código (Java x Go, erros, concorrência, Fiber, más práticas) MUST mostrar exemplos com o jeito errado e o certo, marcados visualmente como tal.
 - **FR-009**: Todo número do benchmark citado na trilha MUST bater com as rodadas `20261102-005118` (padrão) e `20261102-215054` (otimizada) do repositório `java_vt-vs-golang`.
 - **FR-010**: A trilha MUST ter um bloco de ambiente com os comandos do projeto da demo, cada um com botão de copiar.
@@ -118,8 +118,8 @@ A trilha tem um bloco "O laboratório: o ambiente de todos os módulos" com os c
 
 ### Measurable Outcomes
 
-- **SC-001**: Cada próximo item que o app oferece cabe no tempo escolhido: cartões em 10 minutos, uma leitura em cerca de 40 e um passo de ensaio em até 30.
-- **SC-002**: A trilha inteira cabe em uma semana de estudo de cerca de 1 a 2 horas por dia (no máximo 14 horas no total, somando leituras e passos).
+- **SC-001**: Cada próximo item que o app oferece cabe no tempo escolhido: cartões em 10 minutos, uma leitura em cerca de 30 e um passo de ensaio em até 15 (até 30 no ensaio geral).
+- **SC-002**: A trilha inteira cabe nos seis dias até a apresentação, com cerca de 2 horas por dia: no máximo 12 horas no total, somando leituras e passos.
 - **SC-003**: 100% dos números do benchmark citados na trilha batem com o repositório.
 - **SC-004**: Os cartões de um módulo concluído aparecem no dia seguinte, e os das outras trilhas continuam a nascer em uma semana.
 - **SC-005**: Nenhuma regressão nas outras abas: as trilhas existentes, os cartões e o backup se comportam como antes da mudança.
@@ -127,7 +127,7 @@ A trilha tem um bloco "O laboratório: o ambiente de todos os módulos" com os c
 
 ## Assumptions
 
-- A apresentação acontece na semana seguinte; a trilha é a preparação dela e continua útil depois, como revisão.
+- A apresentação é na sexta-feira, 18/12/2026. A trilha sugere um ritmo de dois módulos por dia, com o ensaio geral na quinta, mas não marca datas: o módulo atual espera onde parou. Depois da apresentação, a trilha continua útil como revisão.
 - O projeto da demo (`go-bff-demo`) está no computador dele, a partir do zip entregue; a trilha não depende de ele estar no GitHub.
 - Os livros de Go da O'Reilly usados são os que a trilha de Concorrência já cita, em inglês: Learning Go, 2ª edição (Bodner), Concurrency in Go (Cox-Buday) e Efficient Go (Płotka).
 - O deck de slides e o README do projeto da demo são a referência para os números de slide e os comandos.

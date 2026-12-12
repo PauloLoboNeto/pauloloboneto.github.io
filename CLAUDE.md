@@ -119,5 +119,5 @@ This file (`CLAUDE.md`) contains a `<!-- SPECKIT START -->…<!-- SPECKIT END --
 <!-- SPECKIT START -->
 For additional context about technologies to be used, project structure,
 shell commands, and other important information, read the current plan:
-[specs/001-system-design-lab/plan.md](specs/001-system-design-lab/plan.md)
+[specs/002-go-para-o-time/plan.md](specs/002-go-para-o-time/plan.md)
 <!-- SPECKIT END -->
