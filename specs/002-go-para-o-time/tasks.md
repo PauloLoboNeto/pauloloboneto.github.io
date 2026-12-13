@@ -83,3 +83,13 @@
 2. Depois US2 (ensaios e G-11), que é o que leva à sexta.
 3. US3 e US4 fecham a revisão espaçada e o ambiente.
 4. Polish: cache, teste de ponta a ponta, capturas e PR.
+
+---
+
+## Ajuste depois do merge: Actuator e repositório da demo (13/12)
+
+O código da demo foi para <https://github.com/PauloLoboNeto/golang-bff>, com `/info` e `/loglevel` na porta 6060.
+
+- [X] T021 [US1] Em specs/002-go-para-o-time/tools/trilha_go.py, acrescentar ao G-08 a comparação com o Actuator do Spring (parágrafo, conceito, pergunta e passo do ensaio), corrigir o exemplo do rótulo da rota (`GET /v1/clientes/:id/home`) e citar o Actuator no G-10
+- [X] T022 [US4] Trocar o zip pelo repositório golang-bff no campo lab (clone, `make setup`, `/info`, `make info`, `make log-debug`, `make log-info`)
+- [X] T023 Reinjetar, rodar valida_trilha.py e e2e_trilha.js, e trocar a VERSAO do plano/sw.js

@@ -427,20 +427,25 @@ MODS = [
         "t": "Logs, métricas e traces ligados pelo trace_id (demo 2)",
         "q": "Como um 404 vira uma linha de log, um ponto no gráfico e um trace com as duas chamadas lado a lado?",
         "prod": "É a demo 2. O time precisa ver que os três sinais se ligam pelo trace_id e que a regra de negócio não importa nenhuma biblioteca de observabilidade.",
-        "conceitos": "Logs, métricas e traces; slog em JSON; trace_id e span_id no log; OpenTelemetry: span de servidor e de cliente; propagação W3C (cabeçalho traceparent); exportação OTLP para o Jaeger; histograma do Prometheus por rota e status; cardinalidade; métricas do runtime de graça; porta interna de administração.",
+        "conceitos": "Logs, métricas e traces; slog em JSON; trace_id e span_id no log; OpenTelemetry: span de servidor e de cliente; propagação W3C (cabeçalho traceparent); exportação OTLP para o Jaeger; histograma do Prometheus por rota e status; cardinalidade; métricas do runtime de graça; a porta interna de administração no papel do Actuator do Spring: health, /metrics, /info (debug.ReadBuildInfo) e /loglevel (slog.LevelVar).",
         "dentro": [
             "Os três sinais respondem perguntas diferentes: o log diz o que aconteceu, a métrica diz quanto e com que frequência, o trace diz onde o tempo foi gasto. O que os liga é o trace_id. Na demo, o middleware obs.Instrumentar, registrado na rota, lê o cabeçalho traceparent de quem chamou, abre o span do servidor e coloca o ctx com o span no c.Context(). Daí em diante, todo log feito com esse ctx sai com trace_id e span_id, porque o traceHandler de internal/obs/logger.go acrescenta os dois em cada registro do slog.",
             "As chamadas do serviço usam um cliente net/http com o transporte do otelhttp: cada chamada vira um span filho, e o traceparent vai no cabeçalho para as APIs de perfil e de ofertas, que também são instrumentadas. No Jaeger, o trace de uma requisição mostra o span do BFF e, abaixo dele, as duas chamadas lado a lado: é o errgroup visto de fora. Os spans saem em lote, por OTLP, para o Jaeger, e por isso aparecem alguns segundos depois.",
-            "A única métrica escrita à mão é o histograma http_server_duracao_segundos, com rótulos de rota e status. A rota entra como padrão (/v1/clientes/:id/home), nunca com o id, para não criar uma série por cliente (explosão de cardinalidade). Todo o resto vem de graça no client do Prometheus: goroutines, heap, GC, CPU e GOMAXPROCS. O /metrics e o pprof ficam na porta interna 6060, fora do Service do Kubernetes. Handler e serviço não importam OpenTelemetry nem Prometheus: trocar de ferramenta não mexe na regra de negócio.",
+            "A única métrica escrita à mão é o histograma http_server_duracao_segundos, com rótulos de rota e status. A rota entra como padrão (GET /v1/clientes/:id/home), nunca com o id, para não criar uma série por cliente (explosão de cardinalidade). Todo o resto vem de graça no client do Prometheus: goroutines, heap, GC, CPU e GOMAXPROCS. Handler e serviço não importam OpenTelemetry nem Prometheus: trocar de ferramenta não mexe na regra de negócio.",
+            "Quem vem do Spring vai perguntar pelo Actuator. Em Go não existe um: como não há um framework que cuide da aplicação inteira, cada peça é ligada à mão no main. Na demo, a porta interna 6060 (internal/obs/admin.go), fora do Service do Kubernetes, faz esse papel: /healthz e /readyz no lugar do health (o readyz vira 503 no graceful shutdown), /metrics no lugar do prometheus, /info no lugar do info (debug.ReadBuildInfo lê do próprio binário o módulo, a versão do Go e a do Fiber, e a versão vem do -ldflags -X), /loglevel no lugar do loggers (um slog.LevelVar compartilhado pelo logger, então make log-debug vale na hora, sem reiniciar) e o pprof no lugar do threaddump e do heapdump. O que não tem: env e configprops (a config vem de variáveis de ambiente) e shutdown (quem desliga é o SIGTERM do Kubernetes).",
         ],
         "exemplos": [
             {"t": "O rótulo da rota na métrica",
              "cod": [
                  ["Errado: a URL com o id vira uma série por cliente",
                   "duracaoHTTP.WithLabelValues(c.Path(), status) // /v1/clientes/42/home, /v1/clientes/43/home..."],
-                 ["Certo: o padrão da rota (internal/obs/fiber.go)",
-                  "const rota = \"/v1/clientes/:id/home\" // cmd/bff/main.go\n"
-                  "duracaoHTTP.WithLabelValues(rota, strconv.Itoa(status)).Observe(time.Since(inicio).Seconds())"],
+                 ["Certo: o padrão da rota",
+                  "// cmd/bff/main.go\n"
+                  "const rota = \"/v1/clientes/:id/home\"\n"
+                  "app.Get(rota, obs.Instrumentar(\"bff\", \"GET \"+rota, api.StatusDoErro), handler.Home)\n"
+                  "\n"
+                  "// internal/obs/fiber.go: aqui, rota é \"GET /v1/clientes/:id/home\"\n"
+                  "duracaoHTTP.WithLabelValues(rota, strconv.Itoa(status)).Observe(duracao.Seconds())"],
              ]},
         ],
         "leituras": [
@@ -451,6 +456,7 @@ MODS = [
             "Como o trace_id chega à linha de log da demo?",
             "Por que a métrica usa o padrão da rota e não a URL com o id?",
             "Como o trace do BFF continua dentro da API de perfil?",
+            "Quem vem do Spring pergunta pelo Actuator: o que faz esse papel na demo, e como o /loglevel troca o nível sem reiniciar?",
         ],
         "pratica": ensaio(
             "Observabilidade e a demo 2 (slides 22 e 23)",
@@ -459,9 +465,10 @@ MODS = [
                 "Com make logs aberto, rode curl -s localhost:8080/v1/clientes/x7/home, copie o trace_id e abra o trace no Jaeger. Cronometre: deve levar menos de 1 minuto.",
                 "No Grafana, explique em 2 minutos os painéis de req/s por status, de latência e de GOMAXPROCS.",
                 "Abra internal/obs/fiber.go e explique o middleware Instrumentar em 1 minuto.",
+                "Mostre o \"Actuator\" da demo em 30 segundos: make info, make log-debug (aponte as linhas requisição atendida com trace_id no painel de logs) e make log-info. Depois treine a resposta para \"e o Actuator?\" usando a faixa do slide 23.",
             ],
-            "A demo 2, do log ao trace, em menos de 1 minuto.",
-            ["Você acha o trace pelo trace_id sem hesitar", "Você explica a cardinalidade com o exemplo da rota"],
+            "A demo 2, do log ao trace, em menos de 1 minuto, e a resposta sobre o Actuator.",
+            ["Você acha o trace pelo trace_id sem hesitar", "Você explica a cardinalidade com o exemplo da rota", "Você responde \"e o Actuator?\" sem olhar a tabela do README"],
         ),
     },
     # ------------------------------------------------------------------ G-09
@@ -528,7 +535,7 @@ MODS = [
         "dentro": [
             "Quase toda boa prática da lista já apareceu na demo: o serviço recebe ctx como primeiro parâmetro e põe prazo; o erro é embrulhado com %w e tratado num lugar só; as interfaces têm um método e moram com quem as usa; o handler é fino e a regra de negócio não conhece o Fiber; toda goroutine termina pelo ctx ou pelo errgroup; a configuração vem de variáveis de ambiente; os logs são JSON com trace_id; o pprof e as métricas ficam na porta interna. Para o time, o que vale é transformar isso em pipeline (gofmt, go vet, golangci-lint e go test -race) e em revisão de código que olhe prazo, goroutines e erros.",
             "As más práticas também têm lugar na demo, e é isso que as torna memoráveis: ignorar erro com _ = apaga a falha; panic como controle de fluxo derruba o processo sem o recover; goroutine sem saída faz o go_goroutines subir; guardar valor do fiber.Ctx troca dados entre requisições; cache sem limite é o GuardarNoCache; string += em laço é o montarLayoutLento; http.DefaultClient não tem timeout e pendura a chamada; e a interface gigante ao lado da implementação é o vício mais comum de quem vem de Java.",
-            "As perguntas que mais aparecem já têm resposta curta no README da demo: por que Fiber e não a biblioteca padrão (o benchmark mediu Fiber; vale medir os dois); injeção de dependência (construtor e struct, sem container); banco (database/sql ou pgx, com sqlc); a verbosidade dos erros (é o preço de ver toda falha); generics (desde o 1.18, com métodos genéricos no 1.27); migração de templates (text/template ou html/template, medindo antes e depois); virtual threads (no benchmark ajustado, o Java aguentou com 2,8 vezes a memória e 5,4 vezes a CPU); e testes sem framework de mock (fakes que satisfazem a interface).",
+            "As perguntas que mais aparecem já têm resposta curta no README da demo: por que Fiber e não a biblioteca padrão (o benchmark mediu Fiber; vale medir os dois); injeção de dependência (construtor e struct, sem container); banco (database/sql ou pgx, com sqlc); a verbosidade dos erros (é o preço de ver toda falha); generics (desde o 1.18, com métodos genéricos no 1.27); migração de templates (text/template ou html/template, medindo antes e depois); virtual threads (no benchmark ajustado, o Java aguentou com 2,8 vezes a memória e 5,4 vezes a CPU); testes sem framework de mock (fakes que satisfazem a interface); e o Actuator (a porta 6060, com health, métricas, /info, /loglevel e pprof).",
         ],
         "leituras": [
             site("effective-go", "Effective Go", "https://go.dev/doc/effective_go",
@@ -605,10 +612,12 @@ TRILHA = {
     "tempoTxt": "Escolha e o plano mostra só o que cabe: os cartões em 10 minutos, a próxima leitura em 30 e o próximo passo do ensaio em 10 a 15.",
     "nasce": 1,
     "lab": {
-        "intro": "Todos os ensaios usam o projeto go-bff-demo, do zip da apresentação, no seu computador. Monte uma vez; entre um ensaio e outro, volte ao estado limpo. O README do projeto tem o roteiro minuto a minuto e as perguntas mais comuns.",
+        "intro": "Todos os ensaios usam o repositório da demo, github.com/PauloLoboNeto/golang-bff, clonado no seu computador. Monte uma vez; entre um ensaio e outro, volte ao estado limpo. O README do projeto tem o roteiro minuto a minuto e as perguntas mais comuns.",
         "blocos": [
             ["Preparar, uma vez",
-             "make setup     # go mod tidy: baixa as dependências e gera o go.sum\n"
+             "git clone https://github.com/PauloLoboNeto/golang-bff.git\n"
+             "cd golang-bff\n"
+             "make setup     # baixa as dependências (o go.sum já está no repositório)\n"
              "go build ./...\n"
              "make teste     # go test -race ./...\n"
              "make up        # BFF, APIs falsas, Prometheus, Grafana e Jaeger"],
@@ -617,9 +626,13 @@ TRILHA = {
              "Grafana .... http://localhost:3000\n"
              "Jaeger ..... http://localhost:16686\n"
              "Prometheus . http://localhost:9090/targets\n"
-             "pprof ...... http://localhost:6060/debug/pprof/"],
+             "pprof ...... http://localhost:6060/debug/pprof/\n"
+             "Info ....... http://localhost:6060/info"],
             ["Durante os ensaios",
              "make logs           # logs JSON do BFF, num painel\n"
+             "make info           # demo 2: o /actuator/info da demo\n"
+             "make log-debug      # demo 2: log de debug sem reiniciar\n"
+             "make log-info\n"
              "make carga          # 15 minutos de tráfego, noutro terminal\n"
              "make apis-lentas    # demo 1: o 504\n"
              "make apis-normais\n"
