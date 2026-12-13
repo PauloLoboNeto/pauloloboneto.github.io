@@ -29,7 +29,8 @@ function servidor() {
   });
 }
 
-function iso(d) { return d.toISOString().slice(0, 10); }
+// Data local (o app conta os dias no fuso do aparelho, não em UTC).
+function iso(d) { const p = (n) => String(n).padStart(2, "0"); return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()); }
 const falhas = [];
 function confere(cond, msg) { console.log((cond ? "  ok   " : "  FALHA ") + msg); if (!cond) falhas.push(msg); }
 
@@ -88,7 +89,7 @@ function confere(cond, msg) { console.log((cond ? "  ok   " : "  FALHA ") + msg)
   confere(!!(salvo.estudo && salvo.estudo.go && salvo.estudo.go.lidos && salvo.estudo.go.lidos["go:pike-splash"]), "o progresso fica em estudo.go.lidos");
 
   console.log("3. Cartões: Go no dia seguinte, Concorrência em uma semana");
-  const ontem = iso(new Date(Date.now() - 864e5));
+  const ontem = (() => { const d = new Date(); d.setDate(d.getDate() - 1); return iso(d); })();
   await abrir("cartoes", { estudo: { go: { mods: { "G-01": ontem } }, concorrencia: { mods: { "C-01": ontem } } } });
   const fGo = (await page.locator('#app [data-act="rvfiltro"][data-id="go"]').innerText()).trim();
   const fCc = (await page.locator('#app [data-act="rvfiltro"][data-id="concorrencia"]').innerText()).trim();
